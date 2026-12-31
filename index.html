@@ -35,7 +35,7 @@ header{position:relative}header .wrap{position:relative}#knot{position:absolute;
 #sug{font-size:15px;min-height:44px;display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;margin-top:4px}#sug button{background:none;border:0;padding:0 2px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 #home{flex:1;padding-block:10px 24px;display:flex;flex-direction:column;gap:10px}
 #now{flex:1;display:grid;align-content:center;justify-items:center;text-align:center;gap:6px;min-height:92px}#now .t{font:700 clamp(20px,5.6vw,30px)/1.35 var(--f);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}#now .acts{justify-content:center}
-#tiles,#gtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#gtabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+#tiles,#gtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#gtabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:0}#gtabs #gall{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 #tiles button{padding:3px 4px;line-height:1.3;display:grid;align-content:center}#tiles b{font-size:15px;font-weight:600}#tiles small{font-size:13px;color:var(--mut)}
 #gtabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:4px 2px;font-size:15px;color:var(--mut)}#gtabs [aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--hot)}
 #hex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(50px,auto));gap:6px;margin-top:8px}#hex button{background:var(--soft);border-color:transparent;padding:3px 6px;font-size:14px;font-weight:600;line-height:1.35}#hex button:hover{border-color:var(--hot)}
@@ -57,6 +57,14 @@ ol{margin:0;padding-inline-start:22px;display:grid;gap:4px}.ex{display:grid;gap:
 .cnt{width:min(56vw,220px);aspect-ratio:1;border-radius:50%;margin:auto;background:var(--orb);border:0;font:700 72px/1 var(--f)}
 details{border-top:1px solid var(--rule);padding:4px 0}summary{cursor:pointer;font-weight:600;padding:9px 0}details p{padding-bottom:10px}
 #note{background:var(--soft);font-size:14px;padding-block:8px}
+.tb{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--rule);border-radius:min(var(--r),14px);overflow:hidden;table-layout:fixed;font-size:16px;line-height:1.5}
+.tb th,.tb td{border:0 solid var(--rule);padding:9px 12px;text-align:start;vertical-align:top;overflow-wrap:break-word}.tb tr+tr>*,.tb thead+tbody>tr:first-child>*{border-top-width:1px}.tb tr>*+*{border-inline-start-width:1px}
+.tb th{font-weight:600;font-size:15px;background:var(--soft)}.tb th small{display:block;font-weight:400;font-size:13px;color:var(--mut)}.tb caption{text-align:start;font:700 18px/1.4 var(--f);padding:14px 0 8px}
+.tb ul{margin:0;list-style:disc;padding-inline-start:18px;display:grid;gap:2px}.tb ol{padding-inline-start:20px}
+.info tr>th,.form tr>th{width:31%}.info .use>*{background:var(--top)}.list tr>th:first-child{width:36%}.saved tr>th:first-child{width:72px;font-weight:400}.saved td{display:grid;gap:6px}
+.list tbody tr[data-act]{cursor:pointer}.list th button{border:0;background:none;padding:0;color:inherit;font-weight:700;font-size:16px;line-height:1.4;text-align:start;width:100%;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.form td,.gridt td{padding:0}.form td.pad{padding:9px}.tb textarea,.tb td>input{display:block;width:100%;min-height:48px;height:48px;border:0;border-radius:0;background:none;padding:11px 12px;resize:none;overflow:hidden;line-height:1.5}.tb td :is(textarea,input):focus-visible{outline:3px solid var(--hot);outline-offset:-3px}
+.gridt .no{width:32px;padding-inline:0;text-align:center;color:var(--mut);font-weight:400}.gridt .sm{width:76px}.many .sm{width:54px}.many th{font-size:13px;padding-inline:5px}.many textarea{padding-inline:6px}
 #toast{position:fixed;inset-inline:16px;bottom:18px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);border-radius:var(--r);padding:6px 18px;display:flex;align-items:center;gap:8px;min-height:48px;z-index:9}#toast button{background:none;border:0;text-decoration:underline}
 body>#toast{bottom:auto;top:12px}
 @media(max-width:799px){dialog{width:100vw;height:100%;max-height:none;margin:0;border-radius:0}}
@@ -144,7 +152,7 @@ const EX=[
 ['cost','الفوائد والأضرار','يساعدك تقرر: هل تبي تتمسك بهالاعتقاد أو العادة أصلاً؟',['اكتب الاعتقاد.','اكتب شنو تستفيد منه وشنو يضرك.','وزّع 100 نقطة بينهم وشوف الكفة.'],[A('th','الاعتقاد أو العادة','إذا قلقت زيادة أكون مستعد'),A('pro','الفوائد'),A('con','الأضرار'),P('pp','وزن الفوائد من 100'),A('re','اعتقاد بديل')],'353-354'],
 ['share','توزيع المسؤولية','للذنب والشخصنة. يفصل نصيبك الفعلي عن نصيب غيرك والظروف.',['اكتب الشي اللي تلوم نفسك عليه.','اكتب كل سبب ثاني ساهم فيه.','بعدها بس، حدد نصيبك والخطوة اللي بيدك.'],[A('th','شنو تلوم نفسك عليه؟'),P('b','كم حمّلت نفسك؟'),W('fa','الأسباب الثانية',[['x','السبب']],3),P('a','نصيبك بعد ما كتبتها'),A('re','شنو اللي بيدك تسويه؟')],'276-278',['b','a','حمّلت نفسك','وبعد التوزيع']],
 ['g','تمارين التأجيل والخمول'],
-['day','جدول اليوم','اليوم الفاضي يملاه التفكير. الجدول يقلل الحيرة ويبين لك شنو يحسّن مزاجك فعلاً.',['الصبح: اكتب خطة بسيطة فيها شغل ومتعة.','آخر اليوم: اكتب شنو سويت.','قيّم من 0 إلى 5: الإنجاز، والمتعة.','استمر أسبوع، وزد من الأشياء اللي تقييمها عالي.'],[W('ro','يومك',[['t','الساعة'],['pl','الخطة'],['do','اللي صار'],['m','إنجاز 0-5'],['j','متعة 0-5']],4)],'129-132'],
+['day','جدول اليوم','اليوم الفاضي يملاه التفكير. الجدول يقلل الحيرة ويبين لك شنو يحسّن مزاجك فعلاً.',['الصبح: اكتب خطة بسيطة فيها شغل ومتعة.','آخر اليوم: اكتب شنو سويت.','قيّم من 0 إلى 5: الإنجاز، والمتعة.','استمر أسبوع، وزد من الأشياء اللي تقييمها عالي.'],[W('ro','يومك',[['t','الساعة'],['pl','الخطة'],['do','اللي صار'],['m','إنجاز من 5'],['j','متعة من 5']],4)],'129-132'],
 ['delay','مكافحة التأجيل','تتوقع المهمة أصعب مما هي عليه. هني تختبر توقعك بالأرقام.',['قسّم المهمة لخطوات، كل وحدة 15 دقيقة أو أقل.','توقع الصعوبة والرضا قبل ما تبدأ واحفظ.','سو الخطوة، وارجع عبّي اللي صار فعلاً.'],[I('th','المهمة'),I('st','أول خطوة صغيرة'),P('e1','الصعوبة المتوقعة'),P('e2','الرضا المتوقع'),P('r1','الصعوبة الفعلية (بعدين)'),P('r2','الرضا الفعلي (بعدين)')],'132-133',['e1','r1','توقعت صعوبة','وطلعت']],
 ['joy','توقع السعادة','يختبر فكرة «ما راح أستانس» أو «ما أستانس بروحي».',['خطط نشاط، واكتب مع منو. إذا بروحك اكتب «نفسي».','توقع الرضا قبل ما تسويه.','سجّل الرضا الفعلي بعده، وقارن.'],[I('th','النشاط','مشي على البحر'),I('w','مع منو؟','نفسي'),P('e','الرضا المتوقع'),P('r','الرضا الفعلي (بعدين)')],'139-141، 378-380',['e','r','توقعت رضا','وطلع']],
 ['but','تفنيد «بس»','«أبي أتمشى، بس تعبان». كل «بس» لها رد، لين تخلص الأعذار.',['اكتب الشي اللي تبي تسويه.','اكتب العذر، وتحته رد عليه.','إذا طلع عذر جديد، رد عليه بعد.'],[I('th','شنو تبي تسوي؟'),W('ro','الأعذار والردود',[['x','بس...'],['y','الرد']],3)],'143-144'],
@@ -161,6 +169,30 @@ const EX=[
 ['perf','المثالية والرضا','يبين لك إن الرضا ما يحتاج كمال.',['سو نشاط عادي.','قيّم كم ضبطته، وكم رضيت عنه.','بعد كم نشاط، قارن: هل الأضبط هو الأمتع؟'],[I('th','النشاط','طبخت العشاء'),P('q','ضبطته'),P('r','رضيت عنه')],'421-423',['q','r','ضبطته','ورضاك']],
 ['resist','مقاومة التأكد','لعادة التأكد المتكرر من الباب أو الرسالة. ما تستسلم للرغبة، والقلق يطلع وينزل بروحه.',['تأكد مرة وحدة بس، وابتعد.','لا ترجع تتأكد مهما ضايقك.','سجّل قلقك كل كم دقيقة وشوفه ينزل.','إذا التأكد ياخذ من يومك وقت طويل، سوّه مع مختص.'],[I('th','شنو تبي تتأكد منه؟'),P('b','القلق بالبداية'),P('m5','بعد 5 دقايق'),P('m15','بعد 15 دقيقة'),P('a','بعد 30 دقيقة')],'426-427',['b','a','القلق بالبداية','وبعد نص ساعة']],
 ['err','تعلّم من الغلط','يحول الغلطة من تهمة إلى درس.',['اكتب الغلطة كفعل، مو كوصف لك.','اكتب كل شي تعلمته منها.','ختمها بجملة: أنا بشر، والبشر يغلطون.'],[A('th','شنو الغلطة؟'),W('ro','شنو تعلمت؟',[['x','درس']],3),A('re','شنو بسوي المرة الجاية؟')],'437-438، 448-449']];
+// دواعي الاستعمال: متى يناسبك كل تمرين
+const USE={
+cols3:['فكرة سلبية عن نفسك تدور براسك','ضايقك شي وتعرف شنو الفكرة اللي وراه','أول مرة تستعمل البرنامج'],
+log:['متضايق وما تدري ليش','صار موقف وقلب مزاجك','تبي تعرف شنو اللي يأثر عليك'],
+arrow:['نفس القلق يرجع لك بأشكال مختلفة','رديت على الفكرة ورجعت','تبي توصل لأصل المشكلة'],
+count:['الأفكار كثيرة وسريعة وما تلحق تكتبها','تبي تعرف كم مرة تيي الفكرة باليوم','تبي شي سريع وانت طالع أو بالدوام'],
+should:['تقول لنفسك «لازم» و«المفروض» وايد','تحس بذنب أو ضغط من كثر الواجبات','تعصب إذا الناس ما سووا اللي تتوقعه'],
+cost:['متمسك بعادة أو فكرة وتدري إنها تتعبك','تقول «القلق يفيدني»','محتار تغيّر شي بنفسك أو لا'],
+share:['تلوم نفسك على كل شي','تحس بذنب على شي مو كله بيدك','زعل أحد وتعتقد إنك السبب'],
+day:['يومك فاضي وتفكيرك زايد','ما لك خلق تسوي شي','يخلص اليوم وتحس إنك ما سويت شي'],
+delay:['تأجل شغلة صار لها أيام','تحس المهمة ثقيلة أو مملة','تنتظر المزاج عشان تبدأ'],
+joy:['تقول «ما راح أستانس» وتلغي الطلعة','تحس ما تقدر تستانس بروحك','وقفت أشياء كنت تحبها'],
+but:['كل ما نويت تسوي شي طلع لك عذر','تقول «أبي، بس...» وايد','تأجل الرياضة أو الطلعة أو الدراسة'],
+tic:['واقف جدام مهمة ومو قادر تبدأ','تقول «ما راح أخلص» أو «صعبة علي»','بديت ووقفت بنص الشغل'],
+small:['المهمة كبيرة وما تدري من وين تبدأ','تضيع وقتك من كثر الأشياء عليك','تشتغل لين تتعب وبعدين تكره الشغلة'],
+vis:['تعرف شنو المفروض تسوي وما عندك دافع','تخوّف نفسك عشان تتحرك وما ينفع','تبي تبدأ عادة أو توقف عادة'],
+lose:['خايف من الفشل فما تجرب','عندك مقابلة أو اختبار أو قرار كبير','تفكر بأسوأ شي ممكن يصير'],
+crit:['انتقدك أحد وضايقك كلامه','تتوقع نقد من مدير أو من الأهل','تنهار أو تهاجم إذا أحد انتقدك'],
+hot:['معصب الحين أو باقي زعلان من موقف','تعيد الهوشة براسك','تبي تهدى قبل ما ترد على أحد'],
+emp:['مو فاهم ليش سوى جذي','مفسّر تصرفه إنه ضدك','تبي تصلح علاقة تهمك'],
+reh:['موقف يعصبك يتكرر','بتقابل شخص يستفزك','تبي تتدرب قبل الموقف مو وقته'],
+perf:['ما ترضى عن شغلك إلا إذا كان كامل','تاخذ وقت طويل على أشياء بسيطة','ما تبدأ لأنك تبيها مضبوطة'],
+resist:['ترجع تتأكد من الباب أو الغاز أو الرسالة','تسأل نفس السؤال عشان تطمن','تدور بالنت عن نفس الشي وايد'],
+err:['غلطت وتجلد نفسك','تتذكر غلطة قديمة وتضايقك','خايف تغلط مرة ثانية']};
 const exOf=k=>EX.find(e=>e[0]===k),dName=k=>DIST.find(d=>d[0]===k)?.[1]||'';
 const WZ=[['text','شنو الفكرة بالضبط؟','جملة وحدة، مثل: بفشل في المقابلة.'],['dist','أي خطأ تفكير فيها؟','اختر واحد أو أكثر، أو كمّل إذا ما تدري.'],['pro','شنو الدليل إنها صح؟','حقائق بس، مو إحساس.'],['con','شنو الدليل إنها مو صح؟','مواقف سابقة، أو أشياء ما انتبهت لها.'],['likely','شنو الأرجح يصير فعلاً؟','مو الأسوأ ولا الأحسن. ولو صار شي، شلون بتتصرف؟'],['friend','لو صديقك قال لك هالفكرة، شنو تقول له؟','كلّم نفسك بنفس اللطف.'],['bal','اكتب الفكرة بشكل أعدل','مثل: ممكن أتوتر، بس استعديت وأقدر أجاوب.']];
 const GR=[[5,'أشياء تشوفها'],[4,'أشياء تلمسها'],[3,'أصوات تسمعها'],[2,'ريحتين تشمها'],[1,'طعم تحس فيه']];
@@ -204,7 +236,7 @@ function draw(){
  const n=Math.max(0,P.findIndex(t=>t.id===cur)),t=P[n];
  $('now').innerHTML=t?`<p class="mut">${P.length>1?`فكرة ${n+1} من ${P.length}`:'فكرتك'}</p><p class="t">${esc(t.text)}</p><p class="mut hint">اختر تمرين من تحت، أو:</p><div class="acts"><button class="main" id="nan" data-act="an" data-id="${esc(t.id)}">حلّلها</button><button id="ngo" data-act="gone" data-id="${esc(t.id)}">خلصت منها</button>${P.length>1?'<button id="nnx" data-act="nx">اللي بعدها</button>':''}</div>`:'<p class="t">في بالك فكرة؟</p><p class="mut">اضغط علامة + تحت، وتطلع لك هني.</p>';
  let g=-1;const G=[[],[],[],[]];for(const e of EX)e[0]==='g'?g++:G[g].push(e);
- $('gtabs').innerHTML=['الأفكار','التأجيل','الناس','المثالية'].map((a,i)=>`<button id="gt${i}" data-act="gt" data-id="${i}" aria-pressed="${i===grp}">${a}</button>`).join('');
+ $('gtabs').innerHTML=['الأفكار','التأجيل','الناس','المثالية'].map((a,i)=>`<button id="gt${i}" data-act="gt" data-id="${i}" aria-pressed="${i===grp}">${a}</button>`).join('')+'<button id="gall" data-act="exback">الدليل</button>';
  $('hex').innerHTML=G[grp].map(e=>`<button id="h-${e[0]}" data-act="hx" data-id="${e[0]}">${e[1]}</button>`).join('');
  if(document.activeElement!==$('w-time'))$('w-time').value=cfg().time;
  const B=(act,id,t)=>`<button id="${act}-${esc(id)}" data-act="${act}" data-id="${esc(id)}">${t}</button>`;
@@ -239,15 +271,22 @@ function traps(){
 // ---------- تمارين الكتاب
 let fx=null,ck='neg';
 const CK={neg:['أفكار سلبية','فكرة سلبية عن نفسي'],should:['كلمة لازم','جملة لازم أو المفروض'],good:['أشياء زينة سويتها','شي زين سويته، صغير أو كبير']};
-const bar=x=>`<button data-act="exback" style="justify-self:start">كل التمارين</button><h2>${x[1]}</h2><p>${x[2]}</p><ol>${x[3].map(t=>`<li>${t}</li>`).join('')}</ol><p class="mut">فكرة التمرين من الكتاب، ص ${x[5]}</p>`;
-function field(f,v){const id='f-'+f.k;
- if(f.t==='d')return`<div><p style="font-weight:500;margin-bottom:6px">${f.l}</p>${chips(v.dist,'fd')}</div>`;
- if(f.t==='r'){const n=Math.max(f.n,(v[f.k]||[]).length);return`<div><p style="font-weight:500;margin-bottom:8px">${f.l}</p>${[...Array(n)].map((_,r)=>`<div class="rw">${f.c.map(([k,l],i)=>`<label class="f ${f.c.length<3&&k!=='m'||/pl|do/.test(k)?'w':''}">${l}<input id="${id}-${r}-${k}" data-f="${f.k}" data-r="${r}" data-c="${k}" maxlength="400" autocomplete="off" value="${esc(v[f.k]?.[r]?.[k]||'')}"></label>`).join('')}</div>`).join('')}<button type="button" data-act="addrow" data-id="${f.k}" id="ar-${f.k}">أضف سطر</button></div>`}
- return`<label class="f">${f.l}${f.t==='p'?' (0 إلى 100)':''}${f.t==='a'?`<textarea id="${id}" data-f="${f.k}" maxlength="1500" style="min-height:74px" placeholder="${f.h?'مثال: '+f.h:''}">${esc(v[f.k]||'')}</textarea>`:`<input id="${id}" data-f="${f.k}" ${f.t==='p'?'inputmode="numeric" maxlength="3"':'maxlength="200"'} autocomplete="off" placeholder="${f.h?'مثال: '+f.h:''}" value="${esc(v[f.k]??'')}">`}</label>`}
+const ul=a=>`<ul>${a.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+const bar=x=>`<button data-act="exback" style="justify-self:start">كل التمارين</button><h2>${x[1]}</h2><table class="tb info"><tbody><tr class="use"><th scope="row">دواعي الاستعمال</th><td>${ul(USE[x[0]])}</td></tr><tr><th scope="row">شنو يفيدك</th><td>${x[2]}</td></tr><tr><th scope="row">الطريقة</th><td><ol>${x[3].map(t=>`<li>${t}</li>`).join('')}</ol></td></tr></tbody></table><p class="mut">فكرة التمرين من الكتاب، ص ${x[5]}. ودواعي الاستعمال بأسلوبنا.</p>`;
+const cell=(id,l,at,v,h='')=>`<textarea id="${id}" aria-label="${l}" ${at} rows="1" placeholder="${h}">${esc(v??'')}</textarea>`;
+// ورقة التمرين: كل خانة سطر بالجدول، والخانات المتكررة جدول بأعمدة
+function sheet(F,v){let o='',open=0;const end=()=>{if(open)o+='</tbody></table>';open=0};
+ for(const f of F){const id='f-'+f.k;
+  if(f.t==='r'){end();const n=Math.max(f.n,(v[f.k]||[]).length),num=k=>/^[mjt]$/.test(k);
+   o+=`<div><table class="tb gridt${f.c.length>3?' many':''}"><caption>${f.l}</caption><thead><tr><th scope="col" class="no">#</th>${f.c.map(([k,l])=>`<th scope="col" class="${num(k)?'sm':''}">${l}</th>`).join('')}</tr></thead><tbody>${[...Array(n)].map((_,r)=>`<tr><th scope="row" class="no">${r+1}</th>${f.c.map(([k,l])=>`<td>${cell(`${id}-${r}-${k}`,l+'، سطر '+(r+1),`data-f="${f.k}" data-r="${r}" data-c="${k}" maxlength="400"`,v[f.k]?.[r]?.[k])}</td>`).join('')}</tr>`).join('')}</tbody></table><button type="button" data-act="addrow" data-id="${f.k}" id="ar-${f.k}" style="margin-top:8px">أضف سطر</button></div>`;continue}
+  if(!open){o+='<table class="tb form"><tbody>';open=1}
+  o+=`<tr><th scope="row">${f.l}${f.t==='p'?'<small>من 0 إلى 100</small>':''}</th><td${f.t==='d'?' class="pad"':''}>${f.t==='d'?chips(v.dist,'fd'):f.t==='p'?`<input id="${id}" aria-label="${f.l}" data-f="${f.k}" inputmode="numeric" maxlength="3" autocomplete="off" value="${esc(v[f.k]??'')}">`:cell(id,f.l,`data-f="${f.k}" maxlength="${f.t==='a'?1500:200}"`,v[f.k],f.h?'مثال: '+f.h:'')}</td></tr>`}
+ end();return o}
+const grow=t=>{t.style.height='auto';t.style.height=Math.max(48,t.scrollHeight)+'px'},growAll=()=>document.querySelectorAll('.tb textarea').forEach(grow);
 function exBox(){
- if(!fx){let o='<h2>تمارين الكتاب</h2><p style="margin-bottom:12px">22 تمرين أفكارها من «الشعور الجيد» لديفيد بيرنز. إذا أول مرة، ابدأ بـ«الأعمدة الثلاثة». اختر واحد أو اثنين واستمر عليهم أسبوعين.</p>',op=0;for(const e of EX){if(e[0]==='g'){o+=(op?'</div>':'')+`<h3>${e[1]}</h3><div class="exs">`;op=1}else o+=`<button data-act="ex" data-id="${e[0]}">${e[1]}</button>`}$('exbox').innerHTML=o+'</div>';return}
+ if(!fx){let o='<h2>أي تمرين يناسبك؟</h2><p style="margin-bottom:12px">دوّر الحالة اللي تشبهك واضغط التمرين اللي جنبها. أول مرة؟ ابدأ بـ«الأعمدة الثلاثة». أفكار التمارين الـ22 من «الشعور الجيد» لديفيد بيرنز.</p>',op=0;for(const e of EX){if(e[0]==='g'){o+=(op?'</tbody></table>':'')+`<table class="tb list"><caption>${e[1]}</caption><thead><tr><th scope="col">التمرين</th><th scope="col">استعمله إذا</th></tr></thead><tbody>`;op=1}else o+=`<tr data-act="ex" data-id="${e[0]}"><th scope="row"><button id="b-${e[0]}">${e[1]}</button></th><td>${ul(USE[e[0]])}</td></tr>`}$('exbox').innerHTML=o+'</tbody></table>';return}
  const x=exOf(fx.ex);if(x[4]==='count'){$('exbox').innerHTML=`<div class="ex">${bar(x)}<div class="chips">${Object.entries(CK).map(([k,v])=>`<button data-act="ck" data-id="${k}" id="ck-${k}" aria-pressed="${ck===k}">${v[0]}</button>`).join('')}</div></div>`;return}
- $('exbox').innerHTML=`<div class="ex">${bar(x)}${x[4].map(f=>field(f,fx.v)).join('')}<div class="acts"><button class="main" data-act="exsave">${fx.id?'احفظ التعديل':'احفظ'}</button>${fx.id?'<button data-act="exnew">تمرين جديد</button>':''}</div></div>`}
+ $('exbox').innerHTML=`<div class="ex">${bar(x)}${sheet(x[4],fx.v)}<div class="acts"><button class="main" data-act="exsave">${fx.id?'احفظ التعديل':'احفظ'}</button>${fx.id?'<button data-act="exnew">تمرين جديد</button>':''}</div></div>`;growAll()}
 const cdays=()=>Object.assign({},...Object.values(docs).filter(d=>d.kind==='count').map(d=>d.day||{}));
 const pc=v=>{const t=String(v??'').trim().replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[%٪]/g,'');return/^\d{1,3}$/.test(t)&&+t<=100?+t:NaN};
 function exList(){
@@ -255,7 +294,7 @@ function exList(){
  if(x[4]==='count'){const C=cdays(),D=[...Array(14)].map((_,i)=>{const d=new Date;d.setDate(d.getDate()-13+i);return[d.getDate(),C[ds(d)]?.[ck]||0]}),m=Math.max(1,...D.map(d=>d[1])),n=D[13][1];
   el.innerHTML=`<div class="ex" style="margin-top:14px"><button class="cnt" id="plus" data-act="plus" aria-label="أضف واحد. العدد اليوم ${n}">${n}</button><p style="text-align:center">اضغط الدائرة كل ما لاحظت: ${CK[ck][1]}</p><div class="acts" style="justify-content:center"><button data-act="minus" id="minus" ${n?'':'disabled'}>نقّص واحد</button></div><h3>آخر 14 يوم</h3><div class="cols">${D.map(([d,v])=>`<div>${v||''}<i style="height:${v/m*62}%"></i>${d}</div>`).join('')}</div></div>`;return}
  const E=Object.entries(docs).filter(([,d])=>d.kind==='ex'&&d.ex===fx.ex).sort((a,b)=>b[1].at-a[1].at),c=x[6],V=c?E.map(([,d])=>[pc(d.v[c[0]]),pc(d.v[c[1]])]).filter(v=>!isNaN(v[0])&&!isNaN(v[1])):[],avg=i=>Math.round(V.reduce((s,v)=>s+v[i],0)/V.length);
- el.innerHTML=E.length?`<h3 style="margin-top:22px">اللي سويته (${E.length})</h3>${V.length?`<div class="panel" style="margin-block:8px"><b>${c[2]} ${avg(0)}%، ${c[3]} ${avg(1)}%${V.length>1?' بالمتوسط':''}.</b></div>`:''}`+E.map(([id,d])=>{const r=Object.values(d.v).find(v=>Array.isArray(v)&&v[0]&&typeof v[0]==='object'),t=d.v.th||d.v.sit||r?.map(o=>o.pl||o.x||o.do).filter(Boolean)[0]||'بدون عنوان';return`<div class="row"><p><b>${esc(t)}</b></p>${d.v.re?`<p class="mut">${esc(d.v.re)}</p>`:''}<p class="mut">${ds(d.at)}</p><div class="acts"><button id="xo-${esc(id)}" data-act="exopen" data-id="${esc(id)}">افتح وكمّل</button><button id="xd-${esc(id)}" data-act="del" data-id="${esc(id)}">احذف</button></div></div>`}).join(''):''}
+ el.innerHTML=E.length?`<h3 style="margin-top:22px">اللي سويته (${E.length})</h3>${V.length?`<div class="panel" style="margin-block:8px"><b>${c[2]} ${avg(0)}%، ${c[3]} ${avg(1)}%${V.length>1?' بالمتوسط':''}.</b></div>`:''}`+`<table class="tb list saved"><thead><tr><th scope="col">التاريخ</th><th scope="col">اللي كتبته</th></tr></thead><tbody>${E.map(([id,d])=>{const r=Object.values(d.v).find(v=>Array.isArray(v)&&v[0]&&typeof v[0]==='object'),t=d.v.th||d.v.sit||r?.map(o=>o.pl||o.x||o.do).filter(Boolean)[0]||'بدون عنوان',n=c?[pc(d.v[c[0]]),pc(d.v[c[1]])]:[];return`<tr><th scope="row">${ds(d.at).split('-').reverse().slice(0,2).map(Number).join('/')}</th><td><p><b>${esc(t)}</b></p>${d.v.re?`<p class="mut">${esc(d.v.re)}</p>`:''}${n.length&&!n.some(isNaN)?`<p>${c[2]} ${n[0]}%، ${c[3]} ${n[1]}%</p>`:''}<div class="acts"><button id="xo-${esc(id)}" data-act="exopen" data-id="${esc(id)}">افتح وكمّل</button><button id="xd-${esc(id)}" data-act="del" data-id="${esc(id)}">احذف</button></div></td></tr>`}).join('')}</tbody></table>`:''}
 function exSave(){const x=exOf(fx.ex),v={};
  for(const f of x[4]){let y=fx.v[f.k];if(f.t==='r'){y=(y||[]).filter(o=>o&&Object.values(o).some(t=>t?.trim()));if(y.length)v[f.k]=y.map(o=>({...o}))}else if(f.t==='d'){if(y?.length)v.dist=[...y]}else if((y=String(y??'').trim())){if(f.t==='p'){if(isNaN(pc(y))){toast('اكتب رقم من 0 إلى 100');$('f-'+f.k).focus();return}y=pc(y)}v[f.k]=y}}
  if(!Object.keys(v).some(k=>k!=='dist'&&typeof v[k]!=='number')){toast('اكتب شي أول');return}
@@ -286,7 +325,7 @@ const ACT={async backup(){const f=new File([JSON.stringify({app:'hadi',docs})],'
  gone(id){const o=docs[id];if(upd(id,{status:'gone'}))toast('راحت من القائمة',()=>setDoc(id,o))},did(id){const o=docs[id];if(upd(id,{status:'did'}))toast('كفو عليك',()=>setDoc(id,o))},
  no:id=>upd(id,{out:'no'}),yes:id=>upd(id,{out:'yes'}),re:id=>upd(id,{out:null}),del(id){const o=docs[id];if(fx?.id===id){fx={ex:fx.ex,id:null,v:{}};exBox()}if(delDoc(id))toast('انحذفت',()=>setDoc(id,o))},all(){all=!all;draw()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)ACT[b.dataset.act](b.dataset.id)});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='d-lvl')$('d-n').textContent=t.value;if(t.id==='z-r'){$('z-n').textContent=t.value;wz[wz.i?'a':'b']=+t.value}if(t.dataset.f&&fx){const{f,r,c}=t.dataset;if(r===undefined)fx.v[f]=t.value;else{const n=Math.max(+r+1,(fx.v[f]||[]).length);fx.v[f]=Array.from({length:n},(_,i)=>fx.v[f]?.[i]||{});fx.v[f][r][c]=t.value}}if(t.id==='z-t')wz.v[WZ[wz.i][0]]=t.value});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='d-lvl')$('d-n').textContent=t.value;if(t.id==='z-r'){$('z-n').textContent=t.value;wz[wz.i?'a':'b']=+t.value}if(t.dataset.f&&fx){if(t.tagName==='TEXTAREA')grow(t);const{f,r,c}=t.dataset;if(r===undefined)fx.v[f]=t.value;else{const n=Math.max(+r+1,(fx.v[f]||[]).length);fx.v[f]=Array.from({length:n},(_,i)=>fx.v[f]?.[i]||{});fx.v[f][r][c]=t.value}}if(t.id==='z-t')wz.v[WZ[wz.i][0]]=t.value});
 $('w-time').onchange=e=>{if(e.target.value)setDoc('settings',{...cfg(),time:e.target.value})};
 $('pane').addEventListener('close',()=>{stopB();const k=pane;pane=null;document.body.append($('toast'));($('p-'+k)||$(from))?.focus();from=null});
 const ro=new ResizeObserver(()=>{const p=document.querySelector('#levels [aria-pressed=true]');knot(p?+p.dataset.id:4)});ro.observe($('knot'));
@@ -296,6 +335,7 @@ const typing=()=>/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)&&doc
 function size(){const w=innerWidth,h=innerHeight,a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height),up=Math.abs(w-a)<=Math.abs(w-b),bad=h<320&&(up?b:a)>h+120;
  root.classList.toggle('short',bad);root.classList.toggle('duo',Math.abs(a-466)<4&&Math.abs(b-678)<4&&up&&w>440);root.style.setProperty('--H',(bad?(up?b:a)-50:h)+'px')}
 size();let ft=[];function refit(){if(!typing())size();ft.forEach(clearTimeout);ft=[60,350,1000].map(t=>setTimeout(()=>{if(typing())return;scrollTo(0,0);root.scrollTop=0;size();const l=document.querySelector('#levels [aria-pressed=true]');knot(l?+l.dataset.id:4)},t))}
+addEventListener('resize',()=>setTimeout(growAll,80));
 for(const e of ['resize','orientationchange','pageshow','focusout'])addEventListener(e,refit);
 document.addEventListener('visibilitychange',()=>document.hidden||refit());window.visualViewport?.addEventListener('resize',refit);
 $('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text()),E=Object.entries(d.docs||{});if(d.app!=='hadi'||!E.every(([,v])=>v&&typeof v.kind==='string'))throw 0;for(const[k,v]of E)setDoc(k,v);toast('رجعت بياناتك')}catch{toast('هالملف مو نسخة من البرنامج')}};
